@@ -1,0 +1,20 @@
+import { DynamoDBClient, GetItemCommand } from "@aws-sdk/client-dynamodb";
+
+// Initialize the client (automatically uses your local AWS credentials/region or IAM role)
+const client = new DynamoDBClient({ region: "ap-southeast-2" });
+
+const command = new GetItemCommand({
+    TableName: "Users",
+    Key: { Username: { S: "alexdebrie"}}
+});
+
+try {
+    const data = await client.send(command);
+    if (!data.Item) {
+        console.log("User does not exist")
+    } else {
+        console.log(data.Item);
+    }
+} catch (error) {
+    console.error('Failed', error);
+}

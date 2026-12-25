@@ -1,0 +1,32 @@
+[
+  {
+    "Username": "alexdebrie",
+    "Name": "Alex DeBrie",
+    "Interests": ["AWS","Basketball", "Board games"],
+    "Address": {
+        "Street": "1122 1st Avenue",
+        "City":"Omaha",
+        "State": "Nebraska"
+    }
+  },
+  {
+    "Username": "bigtimebrad",
+    "Name": "Brad Pitt",
+    "Interests": ["Movies","Kids"],
+    "Address": { 
+        "Street": "555 Broadway",
+        "City": "Beverly Hills",
+        "State": "California"
+    }
+  },
+  {
+    "Username": "the_serena",
+    "Name": "Serena Williams",
+    "Interests": ["Tennis","French"],
+    "Address": {
+        "Street":"987 Avenue A",
+        "City": "Palm Beach",
+        "State": "Florida"
+    }
+  }
+]

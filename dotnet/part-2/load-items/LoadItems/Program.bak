@@ -1,0 +1,74 @@
+﻿using System.Text.Json;
+using Amazon;
+using Amazon.DynamoDBv2;
+using Amazon.DynamoDBv2.Model;
+
+// 1. Initialize the low-level client (uses default AWS credentials/profile)
+var client = new AmazonDynamoDBClient(RegionEndpoint.APSoutheast2); // e.g., Sydney
+const string tableName = "Movies";
+
+// 2. Read and deserialize the JSON file
+string jsonContent = await File.ReadAllTextAsync("items.json");
+var items = JsonSerializer.Deserialize<List<Item>>(jsonContent);
+
+if (items is null || items.Count == 0)
+{
+    Console.WriteLine("No users found in JSON.");
+    return;
+}
+
+// 1. Define the items as AttributeValue dictionaries
+    var item1 = new Dictionary<string, AttributeValue>
+    {
+        { "PK", new AttributeValue { S = "Tom Hanks" } },
+        { "SK", new AttributeValue { S = "Cast Away" } },
+        { "Name", new AttributeValue { S = "Alice" } },
+        { "Age", new AttributeValue { N = "30" } }
+    };
+
+    var item2 = new Dictionary<string, AttributeValue>
+    {
+        { "PK", new AttributeValue { S = "Tom Hanks" } },
+        { "SK", new AttributeValue { S = "Toy Story" } },
+        { "Name", new AttributeValue { S = "Bob" } },
+        { "Age", new AttributeValue { N = "25" } }
+    };
+
+    // 2. Wrap each item in a PutRequest inside a WriteRequest
+    var writeRequests = new List<WriteRequest>
+    {
+        new WriteRequest { PutRequest = new PutRequest { Item = item1 } },
+        new WriteRequest { PutRequest = new PutRequest { Item = item2 } }
+    };
+
+    // 3. Build the BatchWriteItemRequest
+    var batchRequest = new BatchWriteItemRequest
+    {
+        RequestItems = new Dictionary<string, List<WriteRequest>>
+        {
+            { tableName, writeRequests }
+        }
+    };
+
+BatchWriteItemResponse response;
+response = await client.BatchWriteItemAsync(batchRequest);
+
+ // Check if DynamoDB throttled any items and prepare to retry them
+if (response.UnprocessedItems != null && response.UnprocessedItems.Count > 0)
+{
+    Console.WriteLine("Unable to load items");
+}
+else
+{
+    Console.WriteLine("Items loaded");
+}
+
+// POCO matching the JSON structure
+
+public record Item (
+    string Actor, 
+    string Movie, 
+    string Role,
+    int Year,
+    string Genre
+);
