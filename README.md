@@ -14,13 +14,13 @@ Part 3: [Secondary indexes in DynamoDB](https://www.youtube.com/watch?v=sybZADwu
 
 #### Table For Part 1
 
-![table 1](https://github.com/mckenzie-mm/aws-dynamodb-examples/blob/main/table-part-1.png)
+![table 1](https://github.com/mckenzie-mm/aws-dynamodb-examples/blob/main/table-1.png)
 
 #### Table For Part 2 & 3
-![table 2](https://github.com/mckenzie-mm/aws-dynamodb-examples/blob/main/table-part-2-3.png)
+![table 2](https://github.com/mckenzie-mm/aws-dynamodb-examples/blob/main/table-2.png)
 
 #### Table For Part 3 (Global Secondary Index)
-![Global Secondary Index](https://github.com/mckenzie-mm/aws-dynamodb-examples/blob/main/global-secondary-index.png)
+![Global Secondary Index](https://github.com/mckenzie-mm/aws-dynamodb-examples/blob/main/table-3.png)
 
 
 
